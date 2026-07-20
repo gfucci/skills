@@ -6,7 +6,7 @@ compatibility: Requires a Laravel project using PHPUnit 10 or later.
 metadata:
   author: gfucci
   repository: https://github.com/gfucci/skills
-  version: "1.0"
+  version: "1.1.0"
 ---
 
 # Laravel PHPUnit Practices
@@ -29,21 +29,21 @@ Laravel Boost for Laravel-specific behavior.
 - Import the subject under test and every PHPUnit attribute, then use short class names throughout the test, including in `#[CoversClass]`.
 
 ```php
-use App\Http\Requests\EmpresaRequest;
+use App\Http\Requests\CompanyRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-#[CoversClass(EmpresaRequest::class)]
-final class EmpresaRequestTest extends TestCase
+#[CoversClass(CompanyRequest::class)]
+final class CompanyRequestTest extends TestCase
 {
-    private EmpresaRequest $subject;
+    private CompanyRequest $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->subject = new EmpresaRequest();
+        $this->subject = new CompanyRequest();
     }
 
     #[Test]
@@ -63,12 +63,14 @@ final class EmpresaRequestTest extends TestCase
 
 ## Data Providers
 
-- Use a data provider when each dataset represents a meaningful variation of the same observable behavior and the arrange, act, and assert flow
-remains identical.
+- Use a data provider when its datasets exercise the same observable behavior and keep an identical arrange, act, and assert flow.
+- Make each named dataset cover a rule, boundary, equivalence class, or deliberate regression fixture so failures identify the case. Collapse
+different literals from the same equivalence class into representative cases for distinct prefixes, boundaries, precedence rules, or other
+behavior. Keep fixtures with independent regression value, such as cases from integrations, acceptance testing, or prior bugs, as separate
+datasets.
 - Declare providers `public static` with an explicit return type.
-- Use named datasets so a failed case identifies itself.
-- Keep providers limited to scalar values, immutable value objects, or test stubs. Build runtime state in the test and extract repeated setup,
-actions, or assertions into private helpers.
+- Prefer scalar and immutable provider values. Use arrays when the tested contract is itself an array, such as a payload or validation rules.
+Instantiate mutable objects and build runtime state in the test. Extract repeated setup, actions, or assertions into private helpers.
 
 ```php
 #[Test]
