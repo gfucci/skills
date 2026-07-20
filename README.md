@@ -23,7 +23,7 @@ Restart your agent or start a new session if the installed skill does not appear
 
 | Skill | Description |
 | --- | --- |
-| [`laravel-phpunit-best-practices`](skills/laravel-phpunit-best-practices/SKILL.md) | PHPUnit practices and additional quality gates for Laravel tests. |
+| [`laravel-phpunit-best-practices`](skills/laravel-phpunit-best-practices/SKILL.md) | PHPUnit 10+ practices and additional quality gates for Laravel tests. |
 
 ## License
 

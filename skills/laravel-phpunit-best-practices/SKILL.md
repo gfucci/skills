@@ -2,7 +2,7 @@
 name: laravel-phpunit-best-practices
 description: PHPUnit. Use when a task touches Laravel tests written with PHPUnit. Don't use when a task only touches Pest tests or production PHP without PHPUnit tests.
 license: MIT. See LICENSE.txt for full terms
-compatibility: Requires a Laravel project using PHPUnit.
+compatibility: Requires a Laravel project using PHPUnit 10 or later.
 metadata:
   author: gfucci
   repository: https://github.com/gfucci/skills
@@ -95,13 +95,13 @@ public static function tokensProvider(): array
 - Pass a one-use actual value directly to its assertion when the expression remains readable. Keep a variable when it is reused or names a
 non-obvious intermediate state.
 - Keep obvious single-use fixture values inline.
-- Avoid magic strings and numbers that encode domain states, identifiers, protocol values, configuration keys, or other business concepts.
-Prefer an existing enum, value object, or public domain constant.
+- Represent domain states, identifiers, protocol values, configuration keys, and other business concepts with an existing enum, value object,
+or public domain constant.
 - When no domain type exists, extract a repeated or non-obvious value into a descriptive `private` test constant. Add a constant type when
 the project's PHP version supports it.
 
 ```php
-private const int SUBSCRIPTION_ID = 123;
+private const SUBSCRIPTION_ID = 123;
 
 #[Test]
 public function returnsActiveSubscription(): void
