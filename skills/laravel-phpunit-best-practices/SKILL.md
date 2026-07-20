@@ -1,13 +1,21 @@
 ---
 name: laravel-phpunit-best-practices
-description: PHPUnit. Use when a task touches Laravel Feature, Unit, integration, or mocking test code. Don't use for Pest tests or production PHP code.
+description: PHPUnit. Use when a task touches Laravel tests written with PHPUnit. Don't use when a task only touches Pest tests or production PHP without PHPUnit tests.
 ---
 
-# Laravel PHPUnit Style
-
-Read [Laravel testing best practices](../laravel-best-practices/rules/testing.md) in full before changing or reviewing a Laravel test. That reference owns Laravel testing behavior; this skill owns PHPUnit syntax and test-code shape.
+# Laravel PHPUnit Practices
 
 Treat the conventions below as an exhaustive gate. Work is complete when every touched test satisfies every applicable convention.
+
+## Optional Laravel Boost Guidance
+
+Before changing or reviewing a Laravel test, check whether the `laravel-best-practices` skill is available.
+
+- If available, resolve `rules/testing.md` from that skill's directory and read it in full. Use it as the baseline for Laravel-specific
+testing behavior. Apply this skill's complementary PHPUnit practices and additional quality gates, including data-provider design,
+assertions, coverage, public-contract testing, and Reflection constraints. Resolve conflicts in favor of repository instructions, then
+Laravel Boost for Laravel-specific behavior.
+- If unavailable, continue using this skill alone and keep the project's dependencies unchanged.
 
 ## Classes and Imports
 
@@ -43,9 +51,8 @@ final class EmpresaRequestTest extends TestCase
 ## Test Metadata and Names
 
 - Express PHPUnit metadata with native attributes such as `#[Test]`, `#[DataProvider]`, and `#[CoversClass]`.
-- Mark every test method with `#[Test]`.
-- Name test methods in descriptive camelCase without the `test_` prefix.
-- Keep test method names at 100 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`
+- Mark every test method with `#[Test]` and use a descriptive camelCase name.
+- Keep test method names at 100 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`.
 - Name new or renamed test methods, helper methods, properties, and constants in English. Preserve established domain terms from production code.
 
 ## Data Providers
@@ -76,32 +83,38 @@ public static function tokensProvider(): array
 }
 ```
 
-## Assertions and Shared Values
 
-- Pass a one-use actual value directly to its assertion when the expression remains readable. Keep a variable when it is reused or names a non-obvious intermediate state.
-- Extract values repeated across tests into descriptive, typed `private` constants. Keep single-use literals inline.
+## Assertions and Domain Values
+
+- Pass a one-use actual value directly to its assertion when the expression remains readable. Keep a variable when it is reused or names a
+non-obvious intermediate state.
+- Keep obvious single-use fixture values inline.
+- Avoid magic strings and numbers that encode domain states, identifiers, protocol values, configuration keys, or other business concepts.
+Prefer an existing enum, value object, or public domain constant.
+- When no domain type exists, extract a repeated or non-obvious value into a descriptive `private` test constant. Add a constant type when
+the project's PHP version supports it.
 
 ```php
 private const int SUBSCRIPTION_ID = 123;
 
 #[Test]
-public function returnsAttributes(): void
+public function returnsActiveSubscription(): void
 {
     $this->assertSame([
         'subscription_id' => self::SUBSCRIPTION_ID,
+        'status' => SubscriptionStatus::ACTIVE,
     ], $this->subject->attributes());
 }
 ```
 
 ## Coverage
 
-- Require at least 90% line coverage for each production class under test that is touched by the task, measured in a generated coverage report.
-- Exercise every changed branch and observable failure path. Treat line coverage as a floor, not a substitute for behavioral assertions.
-- Complete the test change only after the coverage report demonstrates the required threshold.
+- Exercise every changed branch and observable failure path with behavioral assertions.
+- If the project has a working coverage command and driver, use them and require at least 90% line coverage for each touched production class. Complete the test change only after the generated report demonstrates the threshold.
+- If coverage is not configured, continue without enforcing the numeric threshold and keep the project's dependencies and configuration unchanged.
+- If coverage is configured but fails to run, report the failure and leave the coverage gate unresolved.
 
 ## Public Contracts and Reflection
 
-- Exercise behavior through the public contract. Treat the need for Reflection to access non-public members as a design signal: simplify the
-class or extract the behavior into a testable collaborator before writing the test.
-- Keep the suite honest. Report the untested behavior as a blocker when the required refactor is outside the task scope; a skipped or
-incomplete test does not satisfy this gate.
+- Exercise behavior through the public contract. Treat the need for Reflection to access non-public members as a design signal: simplify the class or extract the behavior into a testable collaborator before writing the test.
+- Keep the suite honest. When the required refactor is outside the task scope, report the untested behavior as a blocker and leave this gate unresolved.
