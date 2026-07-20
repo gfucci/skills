@@ -2,5 +2,6 @@
 .env
 .tmp/
 skills/**/**/autoresearch*
-.agents/skills
+/.agents/
 .claude/skills
+/skills-lock.json
