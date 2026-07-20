@@ -1,5 +1,5 @@
 ---
-name: laravel-phpunit-code-style
+name: laravel-phpunit-best-practices
 description: PHPUnit. Use when a task touches Laravel Feature, Unit, integration, or mocking test code. Don't use for Pest tests or production PHP code.
 ---
 
