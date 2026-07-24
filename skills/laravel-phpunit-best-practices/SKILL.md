@@ -6,7 +6,7 @@ compatibility: Requires a Laravel project using PHPUnit 10 or later.
 metadata:
   author: gfucci
   repository: https://github.com/gfucci/skills
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Laravel PHPUnit Practices
@@ -24,8 +24,16 @@ Treat the conventions below as an exhaustive gate. Work is complete when every t
 
 - Express PHPUnit metadata with native attributes such as `#[Test]`, `#[DataProvider]`, and `#[CoversClass]`.
 - Mark every test method with `#[Test]` and use a descriptive camelCase name.
-- Keep test method names at 100 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`.
+- Keep test method names at 60 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`.
 - Name new or renamed test methods, helper methods, properties, and constants in English. Preserve established domain terms from production code.
+
+## PHP Issues
+
+- Do not lower `error_reporting` or suppress PHP issue categories to make a test pass. Preserve full reporting with `E_ALL` or `-1` in the
+  test bootstrap and PHPUnit configuration.
+- Treat every new first-party error, warning, notice, or deprecation reported by PHPUnit as unresolved, even when the process exits successfully.
+  Accept an issue only when the test explicitly expects it through a supported PHPUnit API.
+- Keep existing issue baselines unchanged unless the task explicitly includes baseline maintenance. Resolve new first-party issues at their source.
 
 ## Data Providers
 
@@ -51,6 +59,21 @@ or public domain constant.
 the project's PHP version supports it.
 - When introducing or reviewing test constants and domain values, read
   [`references/domain-values.md`](references/domain-values.md) in full and adapt its illustrative pattern.
+
+## Static and Global State
+
+- Prefer injected collaborators, container bindings, and scoped Laravel or PHPUnit fakes over mutable static properties, singletons, and globals.
+- When mutation is unavoidable, capture the exact original value and restore it in `finally` for local mutation or in `tearDown()` or `#[After]`
+  for fixture-wide mutation. Restoration must also run when the subject throws or an assertion fails.
+- Treat Laravel's teardown as cleanup for framework-owned state only. Explicitly reset application and library static state.
+- Use PHPUnit static-property backup only as a scoped fallback when every affected value is serializable and every affected class is loaded
+  before the test starts.
+
+## Database Tests
+
+- When a touched test reads or writes a database, read
+  [`references/database-testing.md`](references/database-testing.md) in full. Complete the change only after every fixture and isolation gate
+  in that reference passes.
 
 ## Coverage
 
