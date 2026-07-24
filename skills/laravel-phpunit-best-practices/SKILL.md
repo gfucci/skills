@@ -13,16 +13,6 @@ metadata:
 
 Treat the conventions below as an exhaustive gate. Work is complete when every touched test satisfies every applicable convention.
 
-## Optional Laravel Boost Guidance
-
-Before changing or reviewing a Laravel test, check whether the `laravel-best-practices` skill is available.
-
-- If available, resolve `rules/testing.md` from that skill's directory and read it in full. Use it as the baseline for Laravel-specific
-testing behavior. Apply this skill's complementary PHPUnit practices and additional quality gates, including data-provider design,
-assertions, coverage, public-contract testing, and Reflection constraints. Resolve conflicts in favor of repository instructions, then
-Laravel Boost for Laravel-specific behavior.
-- If unavailable, continue using this skill alone and keep the project's dependencies unchanged.
-
 ## Classes and Imports
 
 - Declare every concrete test class `final`. Keep reusable base test classes `abstract`.
