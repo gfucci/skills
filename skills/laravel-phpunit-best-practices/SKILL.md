@@ -6,7 +6,7 @@ compatibility: Requires a Laravel project using PHPUnit 10 or later.
 metadata:
   author: gfucci
   repository: https://github.com/gfucci/skills
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Laravel PHPUnit Practices
@@ -27,32 +27,8 @@ Laravel Boost for Laravel-specific behavior.
 
 - Declare every concrete test class `final`. Keep reusable base test classes `abstract`.
 - Import the subject under test and every PHPUnit attribute, then use short class names throughout the test, including in `#[CoversClass]`.
-
-```php
-use App\Http\Requests\CompanyRequest;
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCase;
-
-#[CoversClass(CompanyRequest::class)]
-final class CompanyRequestTest extends TestCase
-{
-    private CompanyRequest $subject;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->subject = new CompanyRequest();
-    }
-
-    #[Test]
-    public function returnsAttributes(): void
-    {
-        $this->assertSame([], $this->subject->attributes());
-    }
-}
-```
+- When adding or restructuring a test class, read
+  [`references/test-class-structure.md`](references/test-class-structure.md) in full and adapt its illustrative pattern.
 
 ## Test Metadata and Names
 
@@ -71,26 +47,8 @@ datasets.
 - Declare providers `public static` with an explicit return type.
 - Prefer scalar and immutable provider values. Use arrays when the tested contract is itself an array, such as a payload or validation rules.
 Instantiate mutable objects and build runtime state in the test. Extract repeated setup, actions, or assertions into private helpers.
-
-```php
-#[Test]
-#[DataProvider('tokensProvider')]
-public function returnsToken(string $environment, string $expectedToken): void
-{
-    $this->assertSame($expectedToken, $this->subject->tokenFor($environment));
-}
-
-/** @return array<string, array{string, string}> */
-public static function tokensProvider(): array
-{
-    return [
-        'local environment' => ['local', 'token_local'],
-        'production environment' => ['production', 'token_production'],
-        'testing environment' => ['testing', 'token_testing'],
-    ];
-}
-```
-
+- When adding or changing a provider, read
+  [`references/data-provider.md`](references/data-provider.md) in full and adapt its illustrative pattern.
 
 ## Assertions and Domain Values
 
@@ -101,19 +59,8 @@ non-obvious intermediate state.
 or public domain constant.
 - When no domain type exists, extract a repeated or non-obvious value into a descriptive `private` test constant. Add a constant type when
 the project's PHP version supports it.
-
-```php
-private const SUBSCRIPTION_ID = 123;
-
-#[Test]
-public function returnsActiveSubscription(): void
-{
-    $this->assertSame([
-        'subscription_id' => self::SUBSCRIPTION_ID,
-        'status' => SubscriptionStatus::ACTIVE,
-    ], $this->subject->attributes());
-}
-```
+- When introducing or reviewing test constants and domain values, read
+  [`references/domain-values.md`](references/domain-values.md) in full and adapt its illustrative pattern.
 
 ## Coverage
 
