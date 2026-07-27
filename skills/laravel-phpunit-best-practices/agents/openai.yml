@@ -1,0 +1,6 @@
+interface:
+  display_name: "Laravel PHPUnit Testing"
+  short_description: "create, debug, refactor and testing laravel application with PHPUnit"
+
+policy:
+  allow_implicit_invocation: true
