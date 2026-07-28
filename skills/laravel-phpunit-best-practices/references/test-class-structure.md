@@ -1,29 +1,39 @@
 # Test Class Structure
 
-Use this as an illustrative pattern. Adapt the subject, names, setup, and assertions to the behavior under test.
+Use this pattern when adding or restructuring a test class. Adapt the subject, names, setup, and assertion to the behavior under test.
 
 ```php
-use App\Http\Requests\CompanyRequest;
+use App\Services\CompanyService;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-#[CoversClass(CompanyRequest::class)]
-final class CompanyRequestTest extends TestCase
+#[CoversClass(CompanyService::class)]
+final class CompanyServiceTest extends TestCase
 {
-    private CompanyRequest $subject;
+    private CompanyService $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->subject = new CompanyRequest();
+        $this->subject = new CompanyService();
     }
 
     #[Test]
-    public function returnsAttributes(): void
+    public function returnsFooAndBar(): void
     {
-        $this->assertSame([], $this->subject->attributes());
+        $this->assertSame('foo', $this->subject->foo());
+        $this->assertSame('bar', $this->subject->bar());
+    }
+
+    #[Test]
+    public function returnsFizzBuzz(): void
+    {
+        $this->assertSame(
+            ['fizz', 'buzz'],
+            $this->subject->fizzBuzz(),
+        );
     }
 }
 ```

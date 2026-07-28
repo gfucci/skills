@@ -1,22 +1,24 @@
 # Data Provider
 
-Use this as an illustrative pattern. Adapt the provider name, datasets, types, and assertion to the behavior under test.
+Use this pattern to keep one named dataset per distinct boundary while preserving the same arrange, act, and assert flow. Adapt the provider
+name, datasets, types, and assertion to the behavior under test.
 
 ```php
 #[Test]
-#[DataProvider('tokensProvider')]
-public function returnsToken(string $environment, string $expectedToken): void
+#[DataProvider('retryLimitProvider')]
+public function validatesRetryLimit(int $attempts, bool $expected): void
 {
-    $this->assertSame($expectedToken, $this->subject->tokenFor($environment));
+    $this->assertSame($expected, $this->subject->allowsRetries($attempts));
 }
 
-/** @return array<string, array{string, string}> */
-public static function tokensProvider(): array
+/** @return array<string, array{int, bool}> */
+public static function retryLimitProvider(): array
 {
     return [
-        'local environment' => ['local', 'token_local'],
-        'production environment' => ['production', 'token_production'],
-        'testing environment' => ['testing', 'token_testing'],
+        'below minimum' => [-1, false],
+        'minimum value' => [0, true],
+        'maximum value' => [3, true],
+        'above maximum' => [4, false],
     ];
 }
 ```

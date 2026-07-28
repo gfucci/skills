@@ -21,6 +21,45 @@
   indirectly by the behavior under test.
 - Treat a separate database per parallel worker as process isolation; keep per-test isolation in place within every worker.
 
+## Illustrative Pattern
+
+Adapt the isolation trait to the repository's established mechanism. This ordinary single-connection feature test uses `RefreshDatabase`, creates
+its behavior-relevant dependency explicitly, and resolves the foreign key from that fixture.
+
+```php
+use App\Http\Controllers\InvoiceController;
+use App\Models\Company;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
+
+#[CoversClass(InvoiceController::class)]
+final class InvoiceControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const INVOICE_TOTAL_IN_CENTS = 1250;
+
+    #[Test]
+    public function storesInvoiceForCompany(): void
+    {
+        $company = Company::factory()->create();
+        $companyId = $company->getKey();
+
+        $this->postJson(route('invoices.store'), [
+            'company_id' => $companyId,
+            'total_in_cents' => self::INVOICE_TOTAL_IN_CENTS,
+        ])->assertCreated();
+
+        $this->assertDatabaseHas('invoices', [
+            'company_id' => $companyId,
+            'total_in_cents' => self::INVOICE_TOTAL_IN_CENTS,
+        ]);
+    }
+}
+```
+
 ## Completion Gate
 
 Work is complete only when every database dependency comes from explicit setup and every written connection returns to its pre-test data state,

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Laravel PHPUnit Testing"
+  short_description: "Create, debug, refactor, and test Laravel apps with PHPUnit"
+  default_prompt: "Use $laravel-phpunit-best-practices to create or improve the Laravel PHPUnit test for the current task."
+
+policy:
+  allow_implicit_invocation: true
