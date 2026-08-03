@@ -1,12 +1,12 @@
 ---
 name: laravel-phpunit-best-practices
-description: PHPUnit. Use when a task touches Laravel tests written with PHPUnit. Don't use when a task only touches Pest tests or production PHP without PHPUnit tests.
+description: PHPUnit. Use when a task touches Laravel tests written with PHPUnit.
 license: MIT.
 compatibility: Requires a Laravel project using PHPUnit 10 or later.
 metadata:
   author: gfucci
   repository: https://github.com/gfucci/skills
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Laravel PHPUnit Practices
