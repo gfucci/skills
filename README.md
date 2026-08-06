@@ -23,7 +23,8 @@ Restart your agent or start a new session if the installed skill does not appear
 
 | Skill | Description |
 | --- | --- |
-| [`laravel-phpunit-best-practices`](skills/laravel-phpunit-best-practices/SKILL.md) | PHPUnit 10+ practices and additional quality gates for Laravel tests. |
+| [`laravel-phpunit-best-practices`](skills/laravel-phpunit-best-practices/SKILL.md) | PHPUnit 10+ best practices and additional quality gates for Laravel tests. |
+| [`bootstrap5ui-best-practices`](skills/bootstrap5ui-best-practices/SKILL.md) | Booststrap 5 UI best practices to build, review and rewrite components. |
 
 ## License
 
