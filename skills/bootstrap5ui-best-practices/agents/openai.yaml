@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bootstrap 5 UI Best Practices"
+  short_description: "Build, review or Rewrite responsive, accessible Bootstrap 5 interfaces"
+  default_prompt: "Use $bootstrap5ui-best-practices to build or improve the current Bootstrap 5 interface with responsive, accessible, project-consistent patterns."
