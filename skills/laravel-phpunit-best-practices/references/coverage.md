@@ -10,11 +10,32 @@ Choose metadata from the behavior the assertions intend to verify, before interp
 | Attribute | Scope | Rule |
 | --- | --- | --- |
 | `#[CoversClass(Subject::class)]` | Test class | Declare the class whose behavior the tests intend to verify. Executing a collaborator does not automatically make it a coverage target. |
+| `#[CoversClassesThatImplementInterface(Contract::class)]` | Test class | Target implementations of the interface. |
+| `#[CoversClassesThatExtendClass(BaseSubject::class)]` | Test class | Target subclasses of the parent class. |
+| `#[CoversTrait(SubjectBehavior::class)]` | Test class | Target the trait. |
+| `#[CoversMethod(Subject::class, 'execute')]` | Test class | Target the named production method. |
+| `#[CoversFunction('calculateTotal')]` | Test class | Target the function. |
+| `#[CoversNamespace('App\Services')]` | Test class | Target code in the namespace. |
+| `#[CoversFile(__DIR__ . '/../../app/Services/Subject.php')]` | Test class | Target the source file. |
+| `#[CoversDirectory(__DIR__ . '/../../app/Services')]` | Test class | Target directory files, excluding subdirectories. |
+| `#[CoversDirectoryRecursively(__DIR__ . '/../../app/Services')]` | Test class | Target directory files, including subdirectories. |
 | `#[CoversNothing]` | Test class or test method | Use only for a deliberate decision that these tests must not contribute to coverage. A report showing zero coverage does not justify this attribute. |
 | `#[UsesClass(Collaborator::class)]` | Test class | Declare a collaborator that may execute without being a coverage target when needed for strict coverage metadata checks. |
+| `#[UsesClassesThatImplementInterface(Contract::class)]` | Test class | Allow interface implementations without covering them. |
+| `#[UsesClassesThatExtendClass(BaseCollaborator::class)]` | Test class | Allow subclasses without covering them. |
+| `#[UsesTrait(CollaboratorBehavior::class)]` | Test class | Allow the trait without covering it. |v| `#[UsesMethod(Collaborator::class, 'execute')]` | Test class | Allow the production method without covering it. |
+| `#[UsesFunction('formatTotal')]` | Test class | Allow the function without covering it. |
+| `#[UsesNamespace('App\Support')]` | Test class | Allow namespace code without covering it. |
+| `#[UsesFile(__DIR__ . '/../../app/Support/Collaborator.php')]` | Test class | Allow file execution without covering it. |
+| `#[UsesDirectory(__DIR__ . '/../../app/Support')]` | Test class | Allow directory files without coverage; excludes subdirectories. |
+| `#[UsesDirectoryRecursively(__DIR__ . '/../../app/Support')]` | Test class | Allow directory files without coverage; includes subdirectories. |
 
-These scopes and meanings follow PHPUnit's
-[coverage attributes](https://docs.phpunit.de/en/13.4/attributes.html#code-coverage).
+These scopes and meanings follow PHPUnit 13.4's
+[coverage attributes](https://docs.phpunit.de/en/13.4/attributes.html#code-coverage). Use only attributes supported by the project's installed
+PHPUnit version. Adapt example names and paths to the project.
+
+File and directory attributes require paths included in the configured `<source>`; otherwise PHPUnit warns and ignores the attribute.
+The `Uses*` attributes allow collaborator execution without making it a coverage target when strict coverage metadata checks require it.
 
 - Keep `CoversClass` tied to the intended subject. Do not add collaborators as targets merely to silence strict coverage warnings or increase
   reported coverage; use `UsesClass` when their execution is intentional and their behavior is not the subject of the test.
