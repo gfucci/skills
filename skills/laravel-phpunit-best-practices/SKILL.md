@@ -80,15 +80,9 @@ for it satisfy every applicable convention. When the task adds or restructures t
   [`references/database-testing.md`](references/database-testing.md) in full. Complete the change only after every fixture and isolation gate
   in that reference passes.
 
-## Coverage
+## Coverage and Public Contracts
 
-- Exercise every conditional outcome and observable failure path in the subject class with behavioral assertions.
-- If the project has a working coverage command and driver, use them and require at least 90% line coverage for the subject class. Complete the
-  test change only after the generated report demonstrates the threshold.
-- If coverage is not configured, continue without enforcing the numeric threshold and keep the project's dependencies and configuration unchanged.
-- If coverage is configured but fails to run, report the failure and leave the coverage gate unresolved.
-
-## Public Contracts and Reflection
-
-- Exercise behavior through the public contract. Treat the need for Reflection to access non-public members as a design signal: simplify the class or extract the behavior into a testable collaborator before writing the test.
-- When the required refactor is outside the task scope, report the untested behavior as a blocker and leave this gate unresolved.
+- When adding or changing a test, selecting coverage metadata, or investigating coverage results, read
+  [`references/coverage.md`](references/coverage.md) in full. Apply its rules within the touched-test scope defined above.
+- Verify behavior through public contracts, declare coverage intent explicitly, and keep coverage targets coherent with each test class's
+  responsibility.
