@@ -27,7 +27,7 @@ for it satisfy every applicable convention. When the task adds or restructures t
 
 - Express PHPUnit metadata with native attributes such as `#[Test]`, `#[DataProvider]`, and `#[CoversClass]`.
 - Mark every test method with `#[Test]` and use a descriptive camelCase name.
-- Keep test method names at 60 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`.
+- Keep test method names at 50 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`.
 - Name new or renamed test methods, helper methods, properties, and constants in English. Preserve established domain terms from production code.
 
 ## PHP Issues
