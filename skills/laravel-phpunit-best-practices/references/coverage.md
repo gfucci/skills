@@ -1,7 +1,20 @@
 # Coverage and Public Contracts
 
-Use this reference to choose coverage metadata, exercise non-public behavior, and keep test classes focused. Apply class-level changes only
-when adding or restructuring a test class, as defined in `SKILL.md`.
+Use this reference to reuse existing behavioral coverage, choose coverage metadata, exercise non-public behavior, and keep test classes focused.
+Apply class-level changes only when adding or restructuring a test class, as defined in `SKILL.md`.
+
+## Reuse Existing Coverage
+
+- Inspect existing assertions and datasets for the behavior, including tests in other files and layers. Test names and coverage percentages
+  alone do not establish which defects those tests detect.
+- Reuse existing coverage when the proposed scenario would detect no additional defect. When it adds a missing case for an already tested
+  behavior, prefer extending the existing test or provider when its contract and arrange, act, and assert flow still fit.
+- Assign the complete matrix of rule cases, boundaries, and equivalence classes to one layer responsible for the behavior's public contract.
+  Higher-level tests may verify integration, authorization, and actual application of the rule with representative cases. Add cases there
+  when they detect distinct defects in those responsibilities; avoid repeating the full matrix across layers.
+
+For example, keep the full retry-limit boundary matrix in the tests for the service that owns the rule. Controller tests can verify that
+unauthorized callers are rejected and that the route enforces the limit, catching a bypass of the service without replaying every boundary.
 
 ## Coverage Intent
 
@@ -49,7 +62,8 @@ The `Uses*` attributes allow collaborator execution without making it a coverage
 
 ## Coverage Verification
 
-- Exercise every conditional outcome and observable failure path in the subject class with behavioral assertions.
+- Before adding scenarios, review existing tests relevant to the behavior in scope. Add cases that detect defects not already covered,
+  preserving each layer's responsibility and the task's change scope.
 - If the project has a working coverage command and driver, use them and require at least 90% line coverage for the subject class. Complete the
   test change only after the generated report demonstrates the threshold.
 - If coverage is not configured, continue without enforcing the numeric threshold and keep the project's dependencies and configuration unchanged.

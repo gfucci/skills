@@ -84,6 +84,8 @@ for it satisfy every applicable convention. When the task adds or restructures t
 
 - When adding or changing a test, selecting coverage metadata, or investigating coverage results, read
   [`references/coverage.md`](references/coverage.md) in full. Apply its rules within the touched-test scope defined above.
+- Before adding a scenario, search existing tests of that behavior across files and layers and identify the additional defect the new scenario
+  would detect. Keep the complete behavior matrix in one responsible layer.
 - Verify behavior through public contracts, declare coverage intent explicitly, and keep coverage targets coherent with each test class's
   responsibility.
 
