@@ -86,3 +86,19 @@ for it satisfy every applicable convention. When the task adds or restructures t
   [`references/coverage.md`](references/coverage.md) in full. Apply its rules within the touched-test scope defined above.
 - Verify behavior through public contracts, declare coverage intent explicitly, and keep coverage targets coherent with each test class's
   responsibility.
+
+## Final Validation
+
+Before completing a test change, confirm that every touched test method has `#[Test]` and validate its exact name with
+[`scripts/validate-test-names.py`](scripts/validate-test-names.py). Resolve the script from this skill's actual directory; repeat `--name` for
+each touched method, including every added or renamed method:
+
+```bash
+python3 <laravel-phpunit-best-practices-dir>/scripts/validate-test-names.py \
+  --name preventsUserFromStoringProducts \
+  --name returnsActiveSubscription
+```
+
+The read-only helper requires Python 3 and checks that each name starts with a lowercase ASCII letter, contains only ASCII letters and digits
+(camelCase), and has at most 50 characters. It exits with status `1` and reports each invalid name, or `0` when all supplied names pass.
+It validates the supplied names only; inspect the PHP code for `#[Test]` and run the applicable PHPUnit tests separately.
