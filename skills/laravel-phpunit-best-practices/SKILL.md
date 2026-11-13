@@ -41,16 +41,12 @@ for it satisfy every applicable convention. When the task adds or restructures t
 
 ## Data Providers
 
-- Use a data provider when its datasets exercise the same observable behavior and keep an identical arrange, act, and assert flow.
-- Make each named dataset cover a rule, boundary, equivalence class, or deliberate regression fixture so failures identify the case.
-- Collapse literals from the same equivalence class into one representative dataset. Keep separate datasets for distinct prefixes, boundaries,
-  precedence rules, or other observable behaviors. Preserve fixtures from integrations, acceptance testing, or prior bugs only when each has
-  independent regression value.
-- Declare providers `public static` with an explicit return type.
-- Prefer scalar and immutable provider values. Use arrays when the tested contract is itself an array, such as a payload or validation rules.
-  Instantiate mutable objects and build runtime state in the test. Extract repeated setup, actions, or assertions into private helpers.
-- When adding or changing a provider, read
-  [`references/data-provider.md`](references/data-provider.md) in full and adapt its illustrative pattern.
+- When adding or changing a parameterized test, choosing provider metadata, or diagnosing provider execution, read
+  [Data Provider Rules](references/data-provider.md#rules). When implementing, read only the example linked for the selected attribute.
+- For unresolved API, version, or execution questions, consult the relevant section of the official
+  [attribute reference](https://docs.phpunit.de/en/13.4/attributes.html#data-provider),
+  [provider lifecycle](https://docs.phpunit.de/en/13.4/writing-tests-for-phpunit.html#data-providers), or
+  [PHP closure compatibility](https://www.php.net/releases/8.5/en.php). Routine changes do not require those reads.
 
 ## Assertions and Domain Values
 
