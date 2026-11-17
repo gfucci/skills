@@ -36,7 +36,8 @@ Choose metadata from the behavior the assertions intend to verify, before interp
 | `#[UsesClass(Collaborator::class)]` | Test class | Declare a collaborator that may execute without being a coverage target when needed for strict coverage metadata checks. |
 | `#[UsesClassesThatImplementInterface(Contract::class)]` | Test class | Allow interface implementations without covering them. |
 | `#[UsesClassesThatExtendClass(BaseCollaborator::class)]` | Test class | Allow subclasses without covering them. |
-| `#[UsesTrait(CollaboratorBehavior::class)]` | Test class | Allow the trait without covering it. |v| `#[UsesMethod(Collaborator::class, 'execute')]` | Test class | Allow the production method without covering it. |
+| `#[UsesTrait(CollaboratorBehavior::class)]` | Test class | Allow the trait without covering it. |
+| `#[UsesMethod(Collaborator::class, 'execute')]` | Test class | Allow the production method without covering it. |
 | `#[UsesFunction('formatTotal')]` | Test class | Allow the function without covering it. |
 | `#[UsesNamespace('App\Support')]` | Test class | Allow namespace code without covering it. |
 | `#[UsesFile(__DIR__ . '/../../app/Support/Collaborator.php')]` | Test class | Allow file execution without covering it. |

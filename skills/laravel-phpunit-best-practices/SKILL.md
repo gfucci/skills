@@ -19,16 +19,21 @@ for it satisfy every applicable convention. When the task adds or restructures t
 ## Classes and Imports
 
 - Declare every concrete test class `final`. Keep reusable base test classes `abstract`.
-- Import the subject under test and every PHPUnit attribute, then use short class names throughout the test, including in `#[CoversClass]`.
+- Import the subject under test and every PHPUnit attribute, then use short class names throughout the test, including attribute arguments.
 - When adding or restructuring a test class, read
   [`references/test-class-structure.md`](references/test-class-structure.md) in full and adapt its illustrative pattern.
 
 ## Test Metadata and Names
 
-- Express PHPUnit metadata with native attributes such as `#[Test]`, `#[DataProvider]`, and `#[CoversClass]`.
-- Mark every test method with `#[Test]` and use a descriptive camelCase name.
+- Express PHPUnit metadata with native attributes supported by the project's PHP and PHPUnit versions.
+- Mark every test method with `#[Test]`, including parameterized tests. Provider and helper methods are not test methods and must not have `#[Test]`.
+- Choose provider attributes through [Data Providers](#data-providers); choose coverage attributes, targets, and scopes through
+  [Coverage and Public Contracts](#coverage-and-public-contracts).
+- Use descriptive camelCase names for test methods.
 - Keep test method names at 50 characters or fewer while preserving the observable behavior, for example `preventsUserFromStoringProducts`.
-- Name new or renamed test methods, helper methods, properties, and constants in English. Preserve established domain terms from production code.
+- Name new or renamed test methods, provider methods, helper methods, properties, and constants in English. Preserve established domain terms
+  from production code. Dataset labels follow [Data Provider Rules](references/data-provider.md#rules); the test-method format and length
+  limits do not apply to them.
 
 ## PHP Issues
 
