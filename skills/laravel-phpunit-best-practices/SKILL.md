@@ -55,6 +55,12 @@ for it satisfy every applicable convention. When the task adds or restructures t
 
 ## Assertions and Domain Values
 
+- Use a built-in Laravel or PHPUnit feature when it meets the test's needs.
+- When a scenario needs custom setup or a check expresses a domain rule, a private helper in the test class is appropriate.
+  A helper may also group several steps into one action when a domain-specific name makes the test clearer.
+  Call the action by name and assert its observable result in the test.
+  Avoid helpers that merely wrap or reimplement an existing assertion.
+- Exercise private production methods through the public contract, including when using a private test helper.
 - Pass a one-use actual value directly to its assertion when the expression remains readable. Keep a variable when it is reused or names a
   non-obvious intermediate state.
 - Apply this precedence to fixture and expected values:

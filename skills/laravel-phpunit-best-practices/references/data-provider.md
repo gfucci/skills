@@ -23,7 +23,6 @@ Choose by data-generation logic. The selection policy and three-argument limit a
   Provider methods must not start with `test` or have `#[Test]`.
 - Keep provider data scalar or immutable, with arrays for array contracts. Providers run before `setUpBeforeClass()` and `setUp()`:
   create mutable objects, mocks, services, model factories, and database state in the test or its setup; keep Laravel container and facade calls there.
-  Extract repeated runtime setup, actions, or assertions into private helpers.
 - Invoke the subject in the test. Define expected results independently of the production implementation.
 - Check installed PHP and PHPUnit compatibility when choosing an attribute. Inline closures require PHP 8.5 or later; use a named
   `DataProvider` for simple generation when `DataProviderClosure` is unavailable.
