@@ -1,7 +1,6 @@
 # Coverage and Public Contracts
 
 Use this reference to reuse existing behavioral coverage, choose coverage metadata, exercise non-public behavior, and keep test classes focused.
-Apply class-level changes only when adding or restructuring a test class, as defined in `SKILL.md`.
 
 ## Reuse Existing Coverage
 
@@ -19,6 +18,8 @@ unauthorized callers are rejected and that the route enforces the limit, catchin
 ## Coverage Intent
 
 Choose metadata from the behavior the assertions intend to verify, before interpreting the coverage report.
+If the touched test fits the class's responsibility, correct only missing or inaccurate coverage metadata relevant to that test.
+Preserve the coverage intent of existing tests. Place a test for a different responsibility in a test class that owns that behavior.
 
 | Attribute | Scope | Rule |
 | --- | --- | --- |

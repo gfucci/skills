@@ -12,9 +12,10 @@ metadata:
 # Laravel PHPUnit Practices
 
 Treat the conventions below as an exhaustive gate for the current unit of work. A touched test is only the test method currently being added
-or changed; leave other test methods unchanged. Apply class-level conventions only when the task adds or restructures the test class. Work is
-complete when the touched method and every import, attribute, provider, helper, fixture property, setup, or teardown element added or changed
-for it satisfy every applicable convention. When the task adds or restructures the test class, the class itself must pass the same gate.
+or changed. Leave other test methods unchanged. For every touched test, check that the class-level coverage metadata fits the behavior its
+assertions verify. Apply other class-level conventions only when the task adds or restructures the test class. Work is complete when the
+touched method and every import, attribute, provider, helper, fixture property, setup, or teardown element added or changed for it satisfy
+every applicable convention. When the task adds or restructures the test class, the class itself must pass the same gate.
 
 ## Classes and Imports
 
