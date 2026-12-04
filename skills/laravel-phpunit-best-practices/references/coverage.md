@@ -64,12 +64,12 @@ The `Uses*` attributes allow collaborator execution without making it a coverage
 
 ## Coverage Verification
 
-- Before adding scenarios, review existing tests relevant to the behavior in scope. Add cases that detect defects not already covered,
-  preserving each layer's responsibility and the task's change scope.
-- If the project has a working coverage command and driver, use them and require at least 90% line coverage for the subject class. Complete the
-  test change only after the generated report demonstrates the threshold.
-- If coverage is not configured, continue without enforcing the numeric threshold and keep the project's dependencies and configuration unchanged.
-- If coverage is configured but fails to run, report the failure and leave the coverage gate unresolved.
+- Verify each changed behavior through its public contract, including relevant boundaries and failure cases. Reuse existing tests when their
+  assertions already verify the expected outcome. Add or extend a scenario only when it would catch a regression the suite would miss.
+- When coverage is available, use the relevant suite's report to find unexecuted lines in the changed code. Check which tests ran before
+  treating an uncovered line in a filtered report as a gap in the suite.
+- Reserve full coverage of a class for tasks that explicitly request it. Apply any threshold specified by the project or task at its stated
+  scope. If coverage collection fails, report the cause and identify any required measurement that remains unverified.
 
 ## Non-Public Behavior
 
