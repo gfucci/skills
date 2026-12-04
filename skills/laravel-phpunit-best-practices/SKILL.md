@@ -21,7 +21,7 @@ every applicable convention. When the task adds or restructures the test class, 
 
 - Declare every concrete test class `final`. Keep reusable base test classes `abstract`.
 - Import the subject under test and every PHPUnit attribute, then use short class names throughout the test, including attribute arguments.
-- When adding or restructuring a test class, read
+- When adding or restructuring a test class, or deciding which fixtures belong in `setUp()`, read
   [`references/test-class-structure.md`](references/test-class-structure.md) in full and adapt its illustrative pattern.
 
 ## Test Metadata and Names
@@ -57,6 +57,8 @@ every applicable convention. When the task adds or restructures the test class, 
 ## Assertions and Domain Values
 
 - Use a built-in Laravel or PHPUnit feature when it meets the test's needs.
+- Prefer real collaborators. Use a mock or spy for an internal collaborator when the caller's contract specifies whether, when, how often,
+  or with which arguments it must be called. For example, cancelling the same charge twice should request only one refund.
 - When a scenario needs custom setup or a check expresses a domain rule, a private helper in the test class is appropriate.
   A helper may also group several steps into one action when a domain-specific name makes the test clearer.
   Call the action by name and assert its observable result in the test.
