@@ -1,6 +1,6 @@
 # Commit types
 
-Choose exactly one type for the change's primary intent. Use the identifiers exactly as written; this project uses `doc` for documentation.
+Choose exactly one type for the change's primary intent. Use the identifiers exactly as written.
 
 | Type | Use |
 | --- | --- |
@@ -9,7 +9,8 @@ Choose exactly one type for the change's primary intent. Use the identifiers exa
 | `fix` | Bug fixes. |
 | `hotfix` | Emergency bug fixes. |
 | `feat` | New features. |
-| `doc` | Documentation or static docblock updates. |
+| `ai` | Changes to AI artifacts and AI documentation in Markdown, such as `AGENTS.md`, `SKILL.md`, and skill references. |
+| `doc` | Other documentation or static docblock updates. |
 | `ci` | Continuous integration configuration and adjustments. |
 | `test` | Test additions or changes. |
 | `merge` | Branch merges. |
